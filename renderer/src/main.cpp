@@ -102,6 +102,8 @@ int main()
   glEnableVertexAttribArray(1);
   glBindBuffer(GL_ARRAY_BUFFER, 0);
   glBindVertexArray(0);
+  GLint colorFilter =
+      glGetUniformLocation(program, "colorFilter");
 
   while (!glfwWindowShouldClose(window))
   {
@@ -112,6 +114,13 @@ int main()
     glUseProgram(program);
 
     glBindVertexArray(VAO);
+
+    glUniform4f(
+        colorFilter,
+        1.0f,
+        1.0f,
+        0.0f,
+        1.0f);
 
     glDrawArrays(GL_TRIANGLES, 0, 3);
 
