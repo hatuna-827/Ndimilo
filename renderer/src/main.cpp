@@ -5,6 +5,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <iostream>
+#include <chrono>
 
 using json = nlohmann::json;
 
@@ -94,8 +95,12 @@ int main()
   glEnableVertexAttribArray(1);
   glBindBuffer(GL_ARRAY_BUFFER, 0);
   glBindVertexArray(0);
+  GLint millSeconds =
+      glGetUniformLocation(program, "millSeconds");
   GLint colorFilter =
       glGetUniformLocation(program, "colorFilter");
+
+  std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
 
   while (!glfwWindowShouldClose(window))
   {
@@ -106,6 +111,10 @@ int main()
     glUseProgram(program);
 
     glBindVertexArray(VAO);
+
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+    int mills = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+    glUniform1f(millSeconds, mills);
 
     glUniform4f(
         colorFilter,

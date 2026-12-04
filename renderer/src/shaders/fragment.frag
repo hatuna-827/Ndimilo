@@ -5,7 +5,10 @@ out vec4 FragColor;
 
 uniform vec4 colorFilter;
 
+uniform float millSeconds;
+
 void main()
 {
-    FragColor = vec4(color, 1.0) * colorFilter;
+    float mills = sin(millSeconds / 1000) * 0.5 + 0.5;
+    FragColor = vec4(color, 1.0) * colorFilter * mills;
 }
